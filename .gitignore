@@ -1,0 +1,21 @@
+# macOS / editor
+.DS_Store
+.cursor/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large/generated pipeline artifacts
+.cache/
+RemFx/
+separated/
+diarized/
+viz/
+
+# Local media / installers
+*.dmg
+*.wav
+*.mp3
+*.wma
+*.flac

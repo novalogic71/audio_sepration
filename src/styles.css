@@ -83,6 +83,47 @@ body {
   margin: 0;
 }
 
+.session-playlist .playlist {
+  background: transparent;
+  color: #20231f;
+  font-family: inherit;
+}
+
+.session-playlist .playlist-time-scale {
+  background: #efede5;
+  border-bottom: 1px solid #dedbd0;
+  height: 24px;
+}
+
+.session-playlist .playlist-tracks {
+  max-height: 150px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.session-playlist .channel-wrapper,
+.session-playlist .track {
+  background: #fbfaf6;
+}
+
+.session-playlist .controls {
+  background: #efede5;
+  border-right: 1px solid #dedbd0;
+  color: #343a30;
+}
+
+.session-playlist .controls span {
+  display: block;
+  overflow: hidden;
+  padding: 10px 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-playlist canvas {
+  display: block;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

@@ -1,0 +1,30 @@
+steps:
+  # Step 1: Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/ml-app-repo/whisper-app:$COMMIT_SHA', '.']
+
+  # Step 2: Push the image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'us-central1-docker.pkg.dev/$PROJECT_ID/ml-app-repo/whisper-app:$COMMIT_SHA']
+
+  # Step 3: Deploy the image to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'ml-app-service'
+      - '--image'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/ml-app-repo/whisper-app:$COMMIT_SHA'
+      - '--region'
+      - 'us-central1'
+      - '--cpu'
+      - '4'
+      - '--memory'
+      - '8Gi'
+      - '--allow-unauthenticated'
+      - '--add-volume=name=gcs-bucket-vol,type=cloud-storage,bucket=ml-app-audio-bucket-$PROJECT_ID'
+      - '--add-volume-mount=volume=gcs-bucket-vol,mount-path=/gcs-bucket-vol'
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/ml-app-repo/whisper-app:$COMMIT_SHA'

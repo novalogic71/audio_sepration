@@ -4,7 +4,7 @@ FROM oven/bun:1 AS frontend-builder
 WORKDIR /app
 
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+RUN bun install
 
 COPY . .
 RUN NODE_ENV=production bun run build
@@ -46,7 +46,7 @@ WORKDIR /app
 
 # Copy Node/Bun deps from builder (avoids re-installing in this stage)
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile --production
+RUN bun install --production
 
 # Copy pre-built frontend assets from Stage 1
 COPY --from=frontend-builder /app/dist ./dist

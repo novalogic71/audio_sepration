@@ -3,7 +3,7 @@ FROM oven/bun:1 AS frontend-builder
 
 WORKDIR /app
 
-COPY package.json bun.lock ./
+COPY package.json ./
 RUN bun install
 
 COPY . .
@@ -45,7 +45,7 @@ RUN python3 -c "from demucs.pretrained import get_model; get_model('htdemucs_ft'
 WORKDIR /app
 
 # Copy Node/Bun deps from builder (avoids re-installing in this stage)
-COPY package.json bun.lock ./
+COPY package.json ./
 RUN bun install --production
 
 # Copy pre-built frontend assets from Stage 1

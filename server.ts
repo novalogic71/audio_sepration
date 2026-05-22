@@ -14,9 +14,9 @@ const app = new Hono();
 const mode: Mode =
   process.env.NODE_ENV === "production" ? "production" : "development";
 
-const SESSIONS_DIR = resolve("../Logic_Sessions");
-const SEPARATED_DIR = resolve("../Logic_Sessions");
-const DIARIZED_DIR = resolve("../Logic_Sessions");
+const SESSIONS_DIR = resolve(process.env.SESSIONS_DIR || "../Logic_Sessions");
+const SEPARATED_DIR = resolve(process.env.SESSIONS_DIR || "../Logic_Sessions");
+const DIARIZED_DIR = resolve(process.env.SESSIONS_DIR || "../Logic_Sessions");
 
 const STEM_CONFIG: Record<string, { src: string; name: string }> = {
   combined:     { src: "combined.wav",  name: "Combined" },
@@ -140,7 +140,7 @@ app.post("/api/process/:folder", async (c) => {
     jobs[folder] = { status: "error", step: "No source audio found" };
     return c.json({ error: "No source audio file found" }, 400);
   }
-  const audioSepDir = "/home/workspace/logic-sessions/audio_sepration";
+  const audioSepDir = process.env.AUDIO_SEP_DIR || "/app/audio_sepration";
 
   const args = [
     join(audioSepDir, "pipeline.py"),
@@ -153,7 +153,7 @@ app.post("/api/process/:folder", async (c) => {
 
   if (body.keepAllStems) args.push("--keep-all-stems");
 
-  const proc = spawn("/usr/local/bin/python3", args, {
+  const proc = spawn(process.env.PYTHON_BIN || "python3", args, {
     cwd: audioSepDir,
     env: { ...process.env, PYTHONUNBUFFERED: "1" },
   });
